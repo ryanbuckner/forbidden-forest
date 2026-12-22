@@ -56,7 +56,23 @@
         "name": "Forbidden Forest Experience ticket finder",
         "url": "https://ryanbuckner.github.io/forbidden-forest/",
         "inLanguage": "en-US",
-        "publisher": { "@type": "Organization", "name": "CADISCO" }
+        "publisher": { "@id": "https://ryanbuckner.github.io/forbidden-forest/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://ryanbuckner.github.io/forbidden-forest/#org",
+        "name": "CADISCO",
+        "url": "https://github.com/ryanbuckner"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ryanbuckner.github.io/forbidden-forest/#page",
+        "url": "https://ryanbuckner.github.io/forbidden-forest/",
+        "name": "Harry Potter Forbidden Forest Experience ticket finder",
+        "isPartOf": { "@id": "https://ryanbuckner.github.io/forbidden-forest/#website" },
+        "about": { "@id": "https://ryanbuckner.github.io/forbidden-forest/#app" },
+        "dateModified": "{{LAST_CHECKED_ISO}}",
+        "inLanguage": "en-US"
       },
       {
         "@type": "WebApplication",
@@ -70,7 +86,7 @@
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "image": "https://ryanbuckner.github.io/forbidden-forest/social-card.png",
-        "creator": { "@type": "Organization", "name": "CADISCO" },
+        "creator": { "@id": "https://ryanbuckner.github.io/forbidden-forest/#org" },
         "isPartOf": { "@id": "https://ryanbuckner.github.io/forbidden-forest/#website" }
       },
       {
@@ -84,7 +100,7 @@
           {
             "@type": "Question",
             "name": "How current are the times and prices?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sessions and prices are checked with Fever every 30 minutes. Availability can change between checks, so confirm on Fever before you buy." }
+            "acceptedAnswer": { "@type": "Answer", "text": "The finder checks Fever every 30 minutes, and the city summary on this page is refreshed daily. Availability can change between checks, so confirm on Fever before you buy." }
           },
           {
             "@type": "Question",
@@ -94,7 +110,7 @@
           {
             "@type": "Question",
             "name": "Which cities are covered?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Every city where tickets are on sale on Fever. Right now that is Chester in England, Jeju in South Korea, Mexico City, Pigeon Forge in Tennessee and Westchester in New York." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Every city where tickets are on sale on Fever. Right now that is {{CITIES_SENTENCE_JSON}}." }
           }
         ]
       }
@@ -120,7 +136,12 @@
       border: 1px solid var(--moss); border-radius: 10px; background: var(--canopy);
       color: var(--fog); text-decoration: none;
     }
-    .about li a span { color: var(--lichen); }
+    .about li a { flex-direction: column; gap: 0.15rem; }
+    .about .city-name { font-weight: 700; }
+    .about .city-name span { color: var(--lichen); font-weight: 400; margin-left: 0.35rem; }
+    .about .city-detail { color: #d5e0d9; font-size: 0.95rem; }
+    .about .checked { color: var(--lichen); font-size: 0.95rem; }
+    .about p a, .fine a { color: var(--lantern); }
     @media (hover: hover) and (pointer: fine) { .about li a:hover { border-color: var(--lantern); } }
     .about a:focus-visible { outline: 2px solid var(--lantern); outline-offset: 3px; }
     .fine { margin-top: 2.5rem; font-size: 0.9rem; color: var(--lichen); }
@@ -132,31 +153,28 @@
 
   <main class="about">
     <h1>Harry Potter: A Forbidden Forest Experience ticket finder</h1>
-    <p>This free tool lists every open session for Harry Potter: A Forbidden Forest Experience in every city where tickets are on sale, with adult, child and group prices converted to US dollars. Pick a city, set how many tickets you need, and filter to the days that work for you. Sessions and prices are checked with Fever every 30 minutes.</p>
-    <p>It's a research tool, not a ticket seller. When you find a session you like, the Buy on Fever button takes you to Fever to book.</p>
+    <p>This free tool lists every open session for Harry Potter: A Forbidden Forest Experience in every city where tickets are on sale, with adult, child and group prices converted to US dollars. Pick a city, set how many tickets you need, and filter to the days that work for you. Sessions and prices come from <a href="https://feverup.com/">Fever</a>, the official ticket seller, and are checked every 30 minutes.</p>
+    <p>It's a research tool, not a ticket seller. When you find a session you like, the Buy on Fever button takes you to Fever to book. For event details such as what to wear, accessibility and parking, see the <a href="https://hpforbiddenforestexperience.com/">official event site</a>.</p>
 
     <h2>Cities</h2>
+    <p class="checked">Open dates, sessions and the lowest general admission adult price in US dollars, as of <time datetime="{{LAST_CHECKED_ISO}}">{{LAST_CHECKED}}</time>.</p>
     <ul>
-      <li><a href="?city=Chester">Chester <span>England</span></a></li>
-      <li><a href="?city=Jeju">Jeju <span>South Korea</span></a></li>
-      <li><a href="?city=Mexico%20City">Mexico City <span>Mexico</span></a></li>
-      <li><a href="?city=Pigeon%20Forge">Pigeon Forge <span>Tennessee</span></a></li>
-      <li><a href="?city=Westchester">Westchester <span>New York</span></a></li>
+{{CITY_ITEMS}}
     </ul>
 
     <h2>Questions</h2>
     <h3>Does this site sell tickets?</h3>
     <p>No. It is a free research tool. Every purchase happens on Fever's website, and the Buy on Fever buttons take you there.</p>
     <h3>How current are the times and prices?</h3>
-    <p>Sessions and prices are checked with Fever every 30 minutes. Availability can change between checks, so confirm on Fever before you buy.</p>
+    <p>The finder checks Fever every 30 minutes, and the city summary on this page is refreshed daily. Availability can change between checks, so confirm on Fever before you buy.</p>
     <h3>Why might I pay a different amount at checkout?</h3>
     <p>Prices are shown for general admission and converted to US dollars at current exchange rates. Deluxe and VIP tickets may cost more, and outside the US you pay in the local currency, so your bank's rate and fees decide the final amount.</p>
     <h3>Which cities are covered?</h3>
-    <p>Every city where tickets are on sale on Fever. Right now that is Chester in England, Jeju in South Korea, Mexico City, Pigeon Forge in Tennessee and Westchester in New York.</p>
+    <p>Every city where tickets are on sale on Fever. Right now that is {{CITIES_SENTENCE}}.</p>
 
     <div class="fine">
       <p>Not affiliated with Fever or Warner Bros. Harry Potter and related names are trademarks of their owners and are used here only to describe the event. No money is earned from ticket sales.</p>
-      <p>Made by CADISCO</p>
+      <p>Made by <a href="https://github.com/ryanbuckner">CADISCO</a></p>
     </div>
   </main>
 

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ryanbuckner.github.io/forbidden-forest/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>{{LASTMOD}}</lastmod>
     <changefreq>daily</changefreq>
   </url>
 </urlset>

@@ -1,0 +1,7 @@
+[
+  { "name": "Chester",      "region": "England",     "plan": 806232, "place": 101420, "currency": "GBP" },
+  { "name": "Jeju",         "region": "South Korea", "plan": 771082, "place": 163359, "currency": "KRW" },
+  { "name": "Mexico City",  "region": "Mexico",      "plan": 776840, "place": 161677, "currency": "MXN" },
+  { "name": "Pigeon Forge", "region": "Tennessee",   "plan": 861872, "place": 192488, "currency": "USD" },
+  { "name": "Westchester",  "region": "New York",    "plan": 746151, "place": 23671,  "currency": "USD" }
+]
