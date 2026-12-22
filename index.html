@@ -3,24 +3,167 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Forbidden Forest Experience ticket finder</title>
-  <meta name="description" content="Open sessions and prices for every Harry Potter: A Forbidden Forest Experience city, in US dollars. A free research tool; tickets are sold on Fever.">
-  <meta property="og:title" content="Forbidden Forest Experience ticket finder">
-  <meta property="og:description" content="Open sessions and prices for every city, in US dollars. A free research tool; tickets are sold on Fever.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ryanbuckner.github.io/forbidden-forest/">
+
+  <!-- search -->
+  <title>Harry Potter Forbidden Forest Experience ticket finder</title>
+  <meta name="description" content="Unofficial ticket finder for Harry Potter: A Forbidden Forest Experience. Open sessions and prices for every city in US dollars, updated every 30 minutes.">
+  <link rel="canonical" href="https://ryanbuckner.github.io/forbidden-forest/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CADISCO">
+
+  <!-- icons and app -->
   <meta name="theme-color" content="#0f1a17">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:image" content="https://ryanbuckner.github.io/forbidden-forest/icon-192.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Forest Tickets">
+
+  <!-- Open Graph: Facebook, Instagram links, LinkedIn, WhatsApp, iMessage, Slack, Discord, Telegram, Reddit, Pinterest -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Forbidden Forest Experience ticket finder">
+  <meta property="og:title" content="Harry Potter Forbidden Forest Experience ticket finder">
+  <meta property="og:description" content="Every city, every open session, with prices in US dollars. An unofficial research tool: tickets are sold on Fever.">
+  <meta property="og:url" content="https://ryanbuckner.github.io/forbidden-forest/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://ryanbuckner.github.io/forbidden-forest/social-card.png">
+  <meta property="og:image:secure_url" content="https://ryanbuckner.github.io/forbidden-forest/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pine trees under a lantern light, with the text: Every city. Every open session.">
+
+  <!-- X (Twitter) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Harry Potter Forbidden Forest Experience ticket finder">
+  <meta name="twitter:description" content="Every city, every open session, with prices in US dollars. An unofficial research tool: tickets are sold on Fever.">
+  <meta name="twitter:image" content="https://ryanbuckner.github.io/forbidden-forest/social-card.png">
+  <meta name="twitter:image:alt" content="Pine trees under a lantern light, with the text: Every city. Every open session.">
+
+  <!-- the app loads from Google; start the connection early -->
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+
+  <!-- structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ryanbuckner.github.io/forbidden-forest/#website",
+        "name": "Forbidden Forest Experience ticket finder",
+        "url": "https://ryanbuckner.github.io/forbidden-forest/",
+        "inLanguage": "en-US",
+        "publisher": { "@type": "Organization", "name": "CADISCO" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://ryanbuckner.github.io/forbidden-forest/#app",
+        "name": "Forbidden Forest Experience ticket finder",
+        "url": "https://ryanbuckner.github.io/forbidden-forest/",
+        "description": "Unofficial research tool that lists open sessions and general admission prices for every Harry Potter: A Forbidden Forest Experience city, converted to US dollars. Tickets are sold on Fever.",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://ryanbuckner.github.io/forbidden-forest/social-card.png",
+        "creator": { "@type": "Organization", "name": "CADISCO" },
+        "isPartOf": { "@id": "https://ryanbuckner.github.io/forbidden-forest/#website" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this site sell tickets?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It is a free research tool. Every purchase happens on Fever's website, and the Buy on Fever buttons take you there." }
+          },
+          {
+            "@type": "Question",
+            "name": "How current are the times and prices?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sessions and prices are checked with Fever every 30 minutes. Availability can change between checks, so confirm on Fever before you buy." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why might I pay a different amount at checkout?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Prices are shown for general admission and converted to US dollars at current exchange rates. Deluxe and VIP tickets may cost more, and outside the US you pay in the local currency, so your bank's rate and fees decide the final amount." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which cities are covered?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Every city where tickets are on sale on Fever. Right now that is Chester in England, Jeju in South Korea, Mexico City, Pigeon Forge in Tennessee and Westchester in New York." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
-    html, body { margin: 0; height: 100%; background: #0f1a17; overflow: hidden; }
+    :root { --night: #0f1a17; --canopy: #16241e; --moss: #2b3c34; --fog: #e7eee9; --lichen: #a9bab0; --lantern: #e9b562; }
+    html, body { margin: 0; background: var(--night); color: var(--fog); }
+    body { font: 400 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     iframe { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; }
+
+    .about { width: min(100% - 2.5rem, 46rem); margin: 0 auto; padding: 3.5rem 0 4rem; }
+    .about h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 1rem; text-wrap: balance; }
+    .about h2 { font-size: 1.25rem; line-height: 1.2; margin: 2.5rem 0 0.75rem; }
+    .about h3 { font-size: 1.02rem; margin: 1.25rem 0 0.3rem; }
+    .about p { margin: 0 0 0.75rem; color: #d5e0d9; max-width: 68ch; text-wrap: pretty; }
+    .about ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+    .about li a {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.75rem 1rem; min-height: 44px; box-sizing: border-box;
+      border: 1px solid var(--moss); border-radius: 10px; background: var(--canopy);
+      color: var(--fog); text-decoration: none;
+    }
+    .about li a span { color: var(--lichen); }
+    @media (hover: hover) and (pointer: fine) { .about li a:hover { border-color: var(--lantern); } }
+    .about a:focus-visible { outline: 2px solid var(--lantern); outline-offset: 3px; }
+    .fine { margin-top: 2.5rem; font-size: 0.9rem; color: var(--lichen); }
+    .fine p { color: var(--lichen); }
   </style>
 </head>
 <body>
   <iframe id="app" title="Forbidden Forest Experience ticket finder" allow="autoplay; fullscreen"></iframe>
+
+  <main class="about">
+    <h1>Harry Potter: A Forbidden Forest Experience ticket finder</h1>
+    <p>This free tool lists every open session for Harry Potter: A Forbidden Forest Experience in every city where tickets are on sale, with adult, child and group prices converted to US dollars. Pick a city, set how many tickets you need, and filter to the days that work for you. Sessions and prices are checked with Fever every 30 minutes.</p>
+    <p>It's a research tool, not a ticket seller. When you find a session you like, the Buy on Fever button takes you to Fever to book.</p>
+
+    <h2>Cities</h2>
+    <ul>
+      <li><a href="?city=Chester">Chester <span>England</span></a></li>
+      <li><a href="?city=Jeju">Jeju <span>South Korea</span></a></li>
+      <li><a href="?city=Mexico%20City">Mexico City <span>Mexico</span></a></li>
+      <li><a href="?city=Pigeon%20Forge">Pigeon Forge <span>Tennessee</span></a></li>
+      <li><a href="?city=Westchester">Westchester <span>New York</span></a></li>
+    </ul>
+
+    <h2>Questions</h2>
+    <h3>Does this site sell tickets?</h3>
+    <p>No. It is a free research tool. Every purchase happens on Fever's website, and the Buy on Fever buttons take you there.</p>
+    <h3>How current are the times and prices?</h3>
+    <p>Sessions and prices are checked with Fever every 30 minutes. Availability can change between checks, so confirm on Fever before you buy.</p>
+    <h3>Why might I pay a different amount at checkout?</h3>
+    <p>Prices are shown for general admission and converted to US dollars at current exchange rates. Deluxe and VIP tickets may cost more, and outside the US you pay in the local currency, so your bank's rate and fees decide the final amount.</p>
+    <h3>Which cities are covered?</h3>
+    <p>Every city where tickets are on sale on Fever. Right now that is Chester in England, Jeju in South Korea, Mexico City, Pigeon Forge in Tennessee and Westchester in New York.</p>
+
+    <div class="fine">
+      <p>Not affiliated with Fever or Warner Bros. Harry Potter and related names are trademarks of their owners and are used here only to describe the event. No money is earned from ticket sales.</p>
+      <p>Made by CADISCO</p>
+    </div>
+  </main>
+
+  <noscript>
+    <p style="padding:1rem 1.25rem;margin:0">The ticket finder needs JavaScript. You can still book on Fever directly.</p>
+  </noscript>
+
   <script>
     // your web app's /exec link (Deploy > Manage deployments > Web app URL)
     var APP_URL = "https://script.google.com/macros/s/AKfycbxgN-0M24-Sm3dp1x8FMnKjN7RAn08riVdD6N5QdeJFqolig_VyFTzH3Sy2Ry-D5t-T-Q/exec";
