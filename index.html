@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forbidden Forest Experience ticket finder</title>
+  <meta name="description" content="Open sessions and prices for every Harry Potter: A Forbidden Forest Experience city, in US dollars. A free research tool; tickets are sold on Fever.">
+  <meta property="og:title" content="Forbidden Forest Experience ticket finder">
+  <meta property="og:description" content="Open sessions and prices for every city, in US dollars. A free research tool; tickets are sold on Fever.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ryanbuckner.github.io/forbidden-forest/">
+  <meta name="theme-color" content="#0f1a17">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0f1a17; overflow: hidden; }
+    iframe { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe id="app" title="Forbidden Forest Experience ticket finder" allow="autoplay; fullscreen"></iframe>
+  <script>
+    // your web app's /exec link (Deploy > Manage deployments > Web app URL)
+    var APP_URL = "https://script.google.com/macros/s/AKfycbxgN-0M24-Sm3dp1x8FMnKjN7RAn08riVdD6N5QdeJFqolig_VyFTzH3Sy2Ry-D5t-T-Q/exec";
+
+    // pass ?city=Chester through to the app
+    var city = new URLSearchParams(location.search).get("city");
+    document.getElementById("app").src = APP_URL + (city ? "?city=" + encodeURIComponent(city) : "");
+
+    // the app reports city changes so this address stays shareable
+    window.addEventListener("message", function (e) {
+      var host = "";
+      try { host = new URL(e.origin).hostname; } catch (err) { return; }
+      if (!/\.googleusercontent\.com$/.test(host)) return;
+      if (!e.data || typeof e.data.fftCity !== "string") return;
+      history.replaceState(null, "", "?city=" + encodeURIComponent(e.data.fftCity));
+    });
+  </script>
+</body>
+</html>
