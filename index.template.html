@@ -41,6 +41,21 @@
   <meta name="twitter:image" content="https://ryanbuckner.github.io/forbidden-forest/social-card.png">
   <meta name="twitter:image:alt" content="Pine trees under a lantern light, with the text: Every city. Every open session.">
 
+  <!-- Google Analytics 4: nothing is stored until the visitor allows it in the app's banner -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+    gtag("js", new Date());
+    gtag("config", "G-8L5W78S7FR");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L5W78S7FR"></script>
+
   <!-- the app loads from Google; start the connection early -->
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -186,17 +201,33 @@
     // your web app's /exec link (Deploy > Manage deployments > Web app URL)
     var APP_URL = "https://script.google.com/macros/s/AKfycbxgN-0M24-Sm3dp1x8FMnKjN7RAn08riVdD6N5QdeJFqolig_VyFTzH3Sy2Ry-D5t-T-Q/exec";
 
-    // pass ?city=Chester through to the app
+    // pass ?city=Chester through to the app; host=gh tells the app this page runs Google Analytics
     var city = new URLSearchParams(location.search).get("city");
-    document.getElementById("app").src = APP_URL + (city ? "?city=" + encodeURIComponent(city) : "");
+    document.getElementById("app").src = APP_URL + "?host=gh" + (city ? "&city=" + encodeURIComponent(city) : "");
 
-    // the app reports city changes so this address stays shareable
+    // messages from the app: city changes, the cookie choice, and analytics events
+    var EVENTS = { view_city: true, buy_click: true };
     window.addEventListener("message", function (e) {
       var host = "";
       try { host = new URL(e.origin).hostname; } catch (err) { return; }
-      if (!/\.googleusercontent\.com$/.test(host)) return;
-      if (!e.data || typeof e.data.fftCity !== "string") return;
-      history.replaceState(null, "", "?city=" + encodeURIComponent(e.data.fftCity));
+      if (!/\.googleusercontent\.com$/.test(host) || !e.data) return;
+      var d = e.data;
+
+      if (typeof d.fftCity === "string") {
+        history.replaceState(null, "", "?city=" + encodeURIComponent(d.fftCity));
+      }
+      if (d.fftConsent === "granted" || d.fftConsent === "denied") {
+        gtag("consent", "update", { analytics_storage: d.fftConsent });
+      }
+      if (d.fftEvent && EVENTS[d.fftEvent.name]) {
+        var p = d.fftEvent.params || {};
+        gtag("event", d.fftEvent.name, {
+          city: String(p.city || "").slice(0, 60),
+          session_date: String(p.session_date || "").slice(0, 20),
+          session_time: String(p.session_time || "").slice(0, 20),
+          transport_type: "beacon"
+        });
+      }
     });
   </script>
 </body>
