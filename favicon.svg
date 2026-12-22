@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0f1a17"/>
+  <!-- lantern light -->
+  <circle cx="47" cy="15" r="10" fill="#e9b562" opacity="0.2"/>
+  <circle cx="47" cy="15" r="6" fill="#e9b562"/>
+  <!-- back tree -->
+  <path d="M42 55 L42 49 L32 49 L39 40.5 L34.5 40.5 L41 32.5 L37.5 32.5 L44.5 24 L51.5 32.5 L48 32.5 L54.5 40.5 L50 40.5 L57 49 L47 49 L47 55 Z" fill="#4a6457"/>
+  <!-- front tree -->
+  <path d="M22 56 L22 49 L7 49 L17 37.5 L11 37.5 L19.5 27 L15 27 L25 12 L35 27 L30.5 27 L39 37.5 L33 37.5 L43 49 L28 49 L28 56 Z" fill="#e7eee9"/>
+</svg>
