@@ -10,7 +10,8 @@ const API = "https://services.feverup.com/api/4.2/plans/";
 const MAX_PAGES = 40;                       // 10 days per page, about 13 months
 const SITE = "https://ryanbuckner.github.io/forbidden-forest/";
 const ASSETS = ["favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png",
-                "icon-512.png", "social-card.png", "site.webmanifest", "404.html"];
+                "icon-512.png", "social-card.png", "site.webmanifest", "404.html",
+                "google4a5a6a81cdeba12e.html"];  // Search Console verification: keep this file
 
 // same ticket matching rules as the Apps Script
 const ADULT_RE = /^(adult admission|general admission|general adult)/i;
